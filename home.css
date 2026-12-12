@@ -48,12 +48,17 @@
   left: 0;
   width: 100%;
 }
-/* Both outlines use the coordinate system of the original Illustrator cover. */
 .brand-byline {
-  top: 83.2941%;
-  left: .10582%;
-  width: 7.089947%; /* 134 units on the 1890-unit cover. */
-  opacity: var(--byline-alpha, 1);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 134px;
+  height: auto;
+  pointer-events: none;
+  transform-origin: top center;
+  transform: translate3d(-50%, 17.8vw, 0) scale(.7);
+  filter: drop-shadow(0 0 .45px #f5f4edcc);
+  will-change: transform;
 }
 .mini-nav {
   position: absolute;
@@ -178,16 +183,12 @@
 .opening-sign {
   position: absolute;
   left: 50%;
-  /* The black curtain settles at 74% of the opening screen. */
-  bottom: calc(26% + clamp(3px, .5svh, 6px));
-  width: min(32vw, 51svh, 610px);
+  bottom: clamp(3px, .5svh, 6px);
+  width: min(16vw, 25.5svh, 305px);
   height: auto;
-  z-index: 5;
   pointer-events: none;
-  opacity: calc(.9 * var(--sign-alpha, 1));
-  transform-origin: center bottom;
-  transform: translate(-50%, calc((var(--sign-alpha, 1) - 1) * 4svh)) scale(.5);
-  mix-blend-mode: difference;
+  opacity: calc(.86 * var(--sign-alpha, 1));
+  transform: translateX(-50%);
 }
 .craft-note {
   --motto-width: min(27vw, 42svh, 432px);
@@ -668,7 +669,7 @@
     --edge: min(48vw, 45svh);
   }
   .opening-sign {
-    width: min(64vw, 50svh, 420px);
+    width: min(32vw, 25svh, 210px);
   }
   .screen-foot {
     left: 4vw;
@@ -678,6 +679,7 @@
   }
   .mini-nav .roll {
     font-size: 11px;
+    line-height: 16px;
     min-height: 44px;
   }
   .screen-foot > span {
@@ -711,6 +713,19 @@
     margin: 6px 0;
   }
 }
+@media (max-width: 480px) {
+  .mini-nav {
+    gap: 0;
+    right: 2vw;
+  }
+  .mini-nav .roll {
+    width: min(11.8vw, 48px);
+    padding-inline: 0;
+  }
+  .mini-nav .roll:after {
+    font-size: min(2.5vw, 11px);
+  }
+}
 @media (max-width: 440px) and (orientation: portrait) {
   .reel-project {
     justify-content: center;
@@ -739,7 +754,7 @@
     --edge: 46svh;
   }
   .opening-sign {
-    width: 48svh;
+    width: 24svh;
   }
   .reel-player {
     width: 97vw;

@@ -10,6 +10,7 @@
     track = select('.opening-scroll'),
     header = select('.float-header');
   const brand = select('.wordmark'),
+    signature = select('.brand-byline'),
     cube = select('.solid'),
     surface = select('.reel-button');
   const orbit = select('.orbit-hint');
@@ -53,6 +54,8 @@
     wantY = 0;
   let brandWidth = 1,
     brandHeight = 1,
+    brandTop = 0,
+    navCenter = 0,
     screenW = 0,
     screenH = 0,
     trackH = 0,
@@ -66,6 +69,8 @@
   function metrics() {
     brandWidth = Math.max(1, brand.offsetWidth);
     brandHeight = Math.max(1, brand.offsetHeight);
+    brandTop = brand.offsetTop;
+    navCenter = nav.offsetTop + nav.offsetHeight / 2;
     screenW = document.documentElement.clientWidth;
     screenH = stage.offsetHeight || innerHeight;
     trackH = track.offsetHeight;
@@ -113,18 +118,24 @@
       const available = screenW * (screenW < 721 ? 0.94 : 0.969);
       const full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
       stage.style.setProperty('--brand-clearance', full * brandHeight + Math.max(17, screenH * 0.04) + 'px');
-      // Clear the left side before the Chinese motto slides through it.
-      const byline = reduced ? 1 - ramp(0.2, 0.75, shrink) : 1 - ramp(0.04, 0.103, p);
-      header.style.setProperty('--byline-alpha', byline);
       const small = Math.min(
         full,
-        (screenW < 721 ? Math.min(132, screenW * 0.36) : Math.min(218, screenW * 0.19)) / brandWidth,
+        (screenW < 721 ? Math.min(132, screenW * 0.34) : Math.min(218, screenW * 0.19)) / brandWidth,
       );
       const scale = full + (small - full) * shrink;
       header.style.setProperty('--brand-scale', scale);
       header.style.setProperty('--brand-offset', (available - full * brandWidth) * 0.5 * (1 - shrink) + 'px');
       const navAlpha = ramp(screenW < 721 ? 0.84 : 0.64, 1, shrink);
       header.style.setProperty('--nav-visible', navAlpha);
+      // One signature stays on the centerline as PORTFOLIO recedes to the left.
+      // Start the name in the lower gradient of the 1890 × 351 title artwork.
+      const coverUnit = full * brandWidth / 1890;
+      const coverWidth = clamp(134 * coverUnit, 54, 134);
+      const navWidth = screenW < 721 ? Math.min(screenW * .17, 74) : clamp(screenW * .052, 74, 94);
+      const lift = reduced ? ramp(.25, 1, shrink) : ramp(screenW < 721 ? .14 : .082, .35, p);
+      const nameWidth = coverWidth + (navWidth - coverWidth) * lift;
+      const nameTop = (brandTop + 329 * coverUnit) * (1 - lift) + (navCenter - navWidth * 71 / 536) * lift;
+      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameWidth / 134})`;
       nav.inert = navAlpha < 0.15;
       nav.setAttribute('aria-hidden', String(nav.inert));
       const curtain = (0.99 - 0.25 * intro) * (1 - ramp(0.001, 0.17, p));
@@ -135,7 +146,7 @@
       stage.style.setProperty('--curtain', curtain);
       stage.style.setProperty('--floor', floor);
       stage.style.setProperty('--mast-alpha', opacity);
-      stage.style.setProperty('--sign-alpha', 1 - ramp(0.004, 0.075, p));
+      stage.style.setProperty('--sign-alpha', ramp(.92, 1, intro) * (1 - ramp(.005, .054, p)));
       stage.style.setProperty('--travel', p);
       stage.style.setProperty('--note', ramp(0.098, 0.125, p) * (1 - ramp(0.254, 0.313, p)));
       stage.style.setProperty('--note-zh', ramp(0.092, 0.181, p));
@@ -185,6 +196,7 @@
     const sizes = new ResizeObserver(metrics);
     sizes.observe(track);
     sizes.observe(brand);
+    sizes.observe(nav);
   }
   preference.addEventListener('change', () => {
     lastPaint = -1;
@@ -260,7 +272,7 @@
   if (intro === 0) {
     slate.hidden = false;
     let ready = 0;
-    const critical = [...document.querySelectorAll('.wordmark img, .opening-sign'), ...document.querySelectorAll('.facet img')];
+    const critical = [...document.querySelectorAll('.wordmark img, .brand-byline, .opening-sign'), ...document.querySelectorAll('.facet img')];
     const label = select('.load-no', slate);
     const load = Promise.allSettled(
       critical.map((image) =>
