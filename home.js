@@ -10,6 +10,7 @@
     track = select('.opening-scroll'),
     header = select('.float-header');
   const brand = select('.wordmark'),
+    title = select('.brand-title'),
     signature = select('.brand-byline'),
     cube = select('.solid'),
     surface = select('.reel-button');
@@ -55,7 +56,9 @@
   let brandWidth = 1,
     brandHeight = 1,
     brandTop = 0,
-    navCenter = 0,
+    titleHeight = 1,
+    signatureWidth = 1,
+    signatureHeight = 1,
     screenW = 0,
     screenH = 0,
     trackH = 0,
@@ -69,8 +72,11 @@
   function metrics() {
     brandWidth = Math.max(1, brand.offsetWidth);
     brandHeight = Math.max(1, brand.offsetHeight);
-    brandTop = brand.offsetTop;
-    navCenter = nav.offsetTop + nav.offsetHeight / 2;
+    brandTop = parseFloat(getComputedStyle(brand).top);
+    titleHeight = parseFloat(getComputedStyle(title).height);
+    const signatureStyle = getComputedStyle(signature);
+    signatureWidth = parseFloat(signatureStyle.width);
+    signatureHeight = parseFloat(signatureStyle.height);
     screenW = document.documentElement.clientWidth;
     screenH = stage.offsetHeight || innerHeight;
     trackH = track.offsetHeight;
@@ -120,22 +126,23 @@
       stage.style.setProperty('--brand-clearance', full * brandHeight + Math.max(17, screenH * 0.04) + 'px');
       const small = Math.min(
         full,
-        (screenW < 721 ? Math.min(132, screenW * 0.34) : Math.min(218, screenW * 0.19)) / brandWidth,
+        (screenW < 721 ? Math.min(132, screenW * 0.32) : Math.min(218, screenW * 0.19)) / brandWidth,
       );
       const scale = full + (small - full) * shrink;
       header.style.setProperty('--brand-scale', scale);
       header.style.setProperty('--brand-offset', (available - full * brandWidth) * 0.5 * (1 - shrink) + 'px');
       const navAlpha = ramp(screenW < 721 ? 0.84 : 0.64, 1, shrink);
       header.style.setProperty('--nav-visible', navAlpha);
-      // One signature stays on the centerline as PORTFOLIO recedes to the left.
-      // Start the name in the lower gradient of the 1890 × 351 title artwork.
-      const coverUnit = full * brandWidth / 1890;
-      const coverWidth = clamp(134 * coverUnit, 54, 134);
-      const navWidth = screenW < 721 ? Math.min(screenW * .17, 74) : clamp(screenW * .052, 74, 94);
-      const lift = reduced ? ramp(.25, 1, shrink) : ramp(screenW < 721 ? .14 : .082, .35, p);
-      const nameWidth = coverWidth + (navWidth - coverWidth) * lift;
-      const nameTop = (brandTop + 329 * coverUnit) * (1 - lift) + (navCenter - navWidth * 71 / 536) * lift;
-      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameWidth / 134})`;
+      // Keep ShangKe centered below the title until there is room beside it.
+      const coverScale = clamp(134 * full * brandWidth / 1890, 54, 134) / signatureWidth;
+      const navScale = small * titleHeight / signatureHeight;
+      const nameScale = coverScale + (navScale - coverScale) * ramp(.29, 1, shrink);
+      const navGap = (available - signatureWidth * navScale) / 2 - brandWidth * small;
+      const coverOverlap = (full * brandWidth + signatureWidth * navScale) / 2;
+      const clearance = navGap * shrink - coverOverlap * (1 - shrink);
+      const dock = ramp(0, Math.max(1, navGap), clearance);
+      const nameTop = brandTop + (titleHeight * scale + clamp(screenW * .004, 3, 8)) * (1 - dock);
+      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameScale})`;
       nav.inert = navAlpha < 0.15;
       nav.setAttribute('aria-hidden', String(nav.inert));
       const curtain = (0.99 - 0.25 * intro) * (1 - ramp(0.001, 0.17, p));
@@ -196,7 +203,8 @@
     const sizes = new ResizeObserver(metrics);
     sizes.observe(track);
     sizes.observe(brand);
-    sizes.observe(nav);
+    sizes.observe(title);
+    sizes.observe(signature);
   }
   preference.addEventListener('change', () => {
     lastPaint = -1;

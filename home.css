@@ -52,11 +52,11 @@
   position: absolute;
   left: 50%;
   top: 0;
-  width: 134px;
+  width: 180px;
   height: auto;
   pointer-events: none;
   transform-origin: top center;
-  transform: translate3d(-50%, 17.8vw, 0) scale(.7);
+  transform: translate3d(-50%, 20vw, 0) scale(.5);
   filter: drop-shadow(0 0 .45px #f5f4edcc);
   will-change: transform;
 }
