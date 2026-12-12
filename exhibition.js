@@ -159,7 +159,7 @@
   works.classList.add('exh-works');
   works.setAttribute('aria-labelledby', 'exh-title');
   works.innerHTML = `<div class="exh-runway"><div class="exh-pin">
-    <h2 class="exh-title" id="exh-title" lang="en">PR<i>O</i>JECTS</h2>
+    <h2 class="exh-title" id="exh-title" lang="en"><svg viewBox="0 0 370.5148 76.1435" focusable="false"><title>PROJECTS</title><use href="#art-projects"/></svg></h2>
     <div class="exh-trail" aria-label="项目预览卡，共 ${cases.length} 项"></div>
     <div class="exh-top"><span>作品选集</span><a href="#exh-directory">项目目录 ↘</a></div>
     <div class="exh-stepper"><button type="button" aria-label="上一个项目">←</button><span class="exh-count">01 / ${number(cases.length)}</span><button type="button" aria-label="下一个项目">→</button></div>
@@ -762,7 +762,7 @@
     <div class="exh-folders"><a href="book.html" class="exh-folder exh-folder-book" draggable="false"><span class="exh-folder-shape" aria-hidden="true"></span><span>作品原册</span></a><button type="button" class="exh-folder exh-party"><span class="exh-folder-shape" aria-hidden="true"></span><span>Party!</span></button></div>
     <div class="exh-paper" aria-hidden="true"></div><p class="exh-party-status" role="status"></p>
     <a class="exh-back" href="#top" aria-label="返回顶部"><span>↑</span><small>返回顶部</small></a>
-    <div class="exh-contact-base"><a class="exh-contact-type" href="mailto:18987015978@163.com" aria-label="通过电子邮件联系尚可" lang="en">GET IN T<i>O</i>UCH</a><div class="exh-credit"><span>设计作品 / 尚可</span><span lang="en">Visual Communication</span></div></div>`;
+    <div class="exh-contact-base"><a class="exh-contact-type" href="mailto:18987015978@163.com" aria-label="通过电子邮件联系尚可" lang="en"><svg viewBox="0 0 584.5827 62.9403" focusable="false"><title>GET IN TOUCH</title><use href="#art-get-in-touch"/></svg></a><div class="exh-credit"><span>设计作品 / 尚可</span><span lang="en">Visual Communication</span></div></div>`;
   contact.querySelector('.exh-back').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

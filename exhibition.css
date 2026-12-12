@@ -2,7 +2,6 @@
 .exh-contact,
 .exh-preview {
   --exh-sans: var(--sans, 'Helvetica Neue', 'PingFang SC', Arial, sans-serif);
-  --exh-serif: Georgia, 'Times New Roman', serif;
   font-family: var(--exh-sans);
 }
 .exh-works *,
@@ -51,22 +50,19 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: clamp(62px, 8.5vh, 112px);
-  width: max-content;
+  bottom: max(54px, clamp(62px, 8.5vh, 112px) - min(2.1vw, 51px));
+  width: min(72%, 185svh, 1755px);
   margin: 0;
   transform: translateX(-50%);
-  white-space: nowrap;
-  font: 440 clamp(58px, 16vw, 390px) / 0.8 var(--exh-sans);
-  letter-spacing: -0.088em;
   pointer-events: none;
 }
-.exh-title i,
-.exh-contact-type i {
-  font-family: var(--exh-serif);
-  font-weight: 400;
-}
-.exh-title i {
-  letter-spacing: -0.116em;
+.exh-title svg,
+.exh-contact-type svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  pointer-events: none;
 }
 .exh-top {
   position: absolute;
@@ -625,17 +621,9 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
 }
 .exh-contact-type {
   display: block;
-  position: relative;
-  left: 50%;
-  width: max-content;
-  transform: translateX(-50%);
-  text-align: center;
-  white-space: nowrap;
-  font: 450 clamp(48px, 15.7vw, 420px) / 0.93 var(--exh-sans);
-  letter-spacing: -0.095em;
-}
-.exh-contact-type i {
-  font-size: 1.03em;
+  width: min(100%, 2480px);
+  margin-inline: auto;
+  padding-block: min(2.35vw, 63px);
 }
 .exh-credit {
   display: flex;
@@ -759,7 +747,7 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     height: 387svh;
   }
   .exh-title {
-    font-size: 17vw;
+    width: 76.5%;
     bottom: 11.5svh;
   }
   .exh-top {
@@ -789,9 +777,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
   .exh-party {
     right: 5%;
     top: 22%;
-  }
-  .exh-contact-type {
-    font-size: 15.2vw;
   }
   .exh-credit {
     font-size: 10px;
@@ -848,7 +833,7 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     flex-basis: clamp(56%, 100% - 74px, 69%);
   }
   .exh-top {
-    inset: 11px 4vw auto;
+    inset: 48px 4vw auto;
     display: flex;
     justify-content: center;
   }
@@ -879,7 +864,8 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     padding-block: 50px 10px !important;
   }
   .exh-contact-type {
-    font-size: min(15vw, 27svh);
+    max-width: 162svh;
+    padding-block: min(2vw, 3.8svh);
   }
   .exh-credit {
     margin-top: 8px;
@@ -915,11 +901,9 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
   }
   .exh-title {
     position: static;
-    width: auto;
-    text-align: center;
+    width: min(68.5%, 900px);
     transform: none;
-    font-size: clamp(45px, 14vw, 200px);
-    margin: 25px 0 45px;
+    margin: 25px auto 45px;
   }
   .exh-top {
     inset: 55px 4vw auto;
