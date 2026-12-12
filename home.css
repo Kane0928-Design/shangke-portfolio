@@ -402,19 +402,22 @@
   font-variant-numeric: tabular-nums;
 }
 .about-panel {
-  --panel-pad: clamp(18px, 2.4vw, 36px);
   position: fixed;
   inset: 0 0 0 auto;
   margin: 0;
-  padding: 0 var(--panel-pad) max(var(--panel-pad), env(safe-area-inset-bottom));
-  overscroll-behavior: contain;
-  width: min(420px, 91vw);
+  padding: 0;
+  width: min(100%, clamp(504px, 72.6923dvh, 780px));
   height: 100dvh;
   max-height: 100dvh;
   max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container: biography / inline-size;
   background: #101011;
-  color: #ececea;
+  color: #fff;
   border: 0;
+  text-align: left;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .about-panel::backdrop {
   background: #bebfbd5e;
@@ -423,7 +426,6 @@
 .about-panel[open] {
   animation: about-in 0.52s cubic-bezier(0.2, 0.82, 0.16, 1);
 }
-.about-panel header,
 .reel-player header,
 .playback {
   display: flex;
@@ -431,70 +433,175 @@
   justify-content: space-between;
   gap: 14px;
 }
-.about-panel header,
 .reel-player header {
   font: 500 12px/1.3 var(--mono);
 }
-.about-panel header {
-  position: sticky;
-  top: 0;
-  background: #101011;
-  padding-top: max(10px, env(safe-area-inset-top), var(--panel-pad) - 10px);
-  padding-bottom: 6px;
+.about-tools {
+  position: relative;
+  top: max(5.35cqw, env(safe-area-inset-top));
+  z-index: 1;
+  height: 0;
 }
-.about-panel header button {
-  font: 300 35px/1 var(--display);
-  height: 44px;
-  width: 44px;
-  margin-right: -10px;
-  transition: transform 0.3s;
+.about-tools button {
+  position: absolute;
+  right: max(5.3cqw, env(safe-area-inset-right));
+  width: max(44px, 8.7cqw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: max(1.5px, .31cqw) solid #edeeec;
+  border-radius: 50%;
+  color: #101011;
+  background: #0b0b0c;
+  cursor: pointer;
 }
-.about-panel header button:hover {
+.about-tools button::before {
+  content: '';
+  position: absolute;
+  inset: 7.5%;
+  background: #edeeec;
+  border-radius: 50%;
+  transition: transform .3s ease;
+}
+.about-tools svg {
+  position: relative;
+  width: 26%;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.about-tools button:hover::before {
+  transform: scale(1.11);
+}
+.about-tools button:hover svg {
   transform: rotate(90deg);
 }
-.about-content {
-  padding-top: clamp(12px, 100svh - 700px, 80px);
+.about-tools button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
-.about-content > img {
-  width: 110px;
-  height: 135px;
-  object-fit: cover;
-  filter: grayscale(1);
-  margin-bottom: 20px;
+/* The source composition measures 567 × 780 pt. Keep its two columns independent. */
+.about-sheet {
+  position: relative;
+  min-height: 100%;
+  padding-block: max(9.8cqw, env(safe-area-inset-top)) max(5cqw, env(safe-area-inset-bottom));
+}
+.about-lettering {
+  position: absolute;
+  width: 17.68cqw;
+  height: auto;
+  left: 3cqw;
+  top: max(2.57cqw, env(safe-area-inset-top));
+}
+.about-content {
+  width: 59cqw;
+  margin-left: 30.6cqw;
+}
+.about-portrait {
+  position: relative;
+  left: -.6cqw;
+  width: 30cqw;
+  height: auto;
+  margin-inline: auto;
+}
+.about-content h2,
+.about-degree h3 {
+  font-family: "FZLTCHJW--GB1-0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 750;
+  font-synthesis: none;
+  white-space: nowrap;
 }
 .about-content h2 {
-  font-size: clamp(30px, 3vw, 44px);
+  width: 106%;
+  margin: 5.4cqw 0 0 calc(-3% - .6cqw);
+  font-size: 4.62cqw;
+  line-height: 1.16;
+  text-align: center;
+  letter-spacing: 0;
+}
+.about-bio {
+  margin: 6.35cqw 0 0;
+  font-size: 2.56cqw;
+  line-height: 1.66;
+  text-align: justify;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.about-education {
+  margin-top: 4.15cqw;
+  border-top: max(1px, .35cqw) solid #cecece;
+  padding-top: 4cqw;
+}
+.about-degree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.about-degree h3 {
+  font-size: 3.48cqw;
+  line-height: 1.2;
+}
+.about-degree svg {
+  width: 18.65cqw;
+  height: auto;
+  fill: #cecece;
+  font: 800 18px Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+  font-synthesis: none;
+  letter-spacing: .04em;
+}
+.about-education p {
+  margin: 1.38cqw 0 0;
+  font-size: 1.75cqw;
+  letter-spacing: -.01em;
+  line-height: 1.34;
   font-weight: 500;
-  letter-spacing: -0.065em;
+  text-wrap: pretty;
 }
-.about-content p,
-.about-content dd {
-  font-size: 15px;
-  line-height: 1.8;
+.about-education p + .about-degree {
+  margin-top: 2.55cqw;
 }
-.about-content p {
-  margin-block: 12px 24px;
-}
-.about-content dl > div {
-  padding-block: 12px;
-  border-top: 1px solid #545456;
-}
-.about-content dt {
-  font-size: 12px;
-  color: #c6c6c6;
-}
-.about-content dd {
-  margin: 4px 0 0;
-}
-.about-content > a {
-  display: inline-block;
-  margin-top: 12px;
-  border-bottom: 1px solid;
-  font-size: 14px;
-  line-height: 2;
-}
-.about-content > a + a {
-  margin-left: 18px;
+@container biography (max-width: 500px) {
+  .about-sheet {
+    padding-block: max(12cqw, env(safe-area-inset-top)) max(8cqw, env(safe-area-inset-bottom));
+  }
+  .about-tools {
+    top: max(3.2cqw, env(safe-area-inset-top));
+  }
+  .about-tools button {
+    right: max(3cqw, env(safe-area-inset-right));
+  }
+  .about-content {
+    width: 68cqw;
+    margin-left: 26cqw;
+  }
+  .about-portrait {
+    width: 34cqw;
+    left: 0;
+  }
+  .about-content h2 {
+    margin: 6cqw 0 0 -3%;
+    font-size: 5.2cqw;
+  }
+  .about-bio {
+    font-size: clamp(14px, 3.55cqw, 16px);
+    line-height: 1.65;
+  }
+  .about-education {
+    margin-top: 6cqw;
+    padding-top: 5cqw;
+  }
+  .about-degree h3 {
+    font-size: 4.1cqw;
+  }
+  .about-degree svg {
+    width: 21.6cqw;
+  }
+  .about-education p {
+    margin-top: 2.1cqw;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .about-education p + .about-degree {
+    margin-top: 5cqw;
+  }
 }
 .about-panel.closing {
   animation: about-out 0.25s ease-in both;
@@ -815,6 +922,11 @@
     display: inline-block;
     margin-top: 12px;
   }
+  .about-tools button::before,
+  .about-tools svg {
+    transition: none;
+  }
+  .about-panel[open],
   .about-panel.closing {
     animation: none;
   }

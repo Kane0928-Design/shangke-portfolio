@@ -11,14 +11,14 @@
     <title>Shang Ke ’26 — 尚可设计作品集</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="folio.css?v=f23e68d7c1" />
-    <link rel="stylesheet" href="home.css?v=d5cdd35f5a" />
+    <link rel="stylesheet" href="home.css?v=289f0e606b" />
     <link rel="stylesheet" href="material.css?v=5e6339b595" />
     <link rel="stylesheet" href="exhibition.css?v=cda253750a" />
     <link rel="stylesheet" href="transit.css?v=719ce1fe70" />
     <link rel="preload" as="image" href="assets/signatures/tongling.webp" />
     <script defer src="data.js?v=993846d512"></script>
     <script defer src="folio.js?v=038f48f50f"></script>
-    <script defer src="exhibition.js?v=0d1e82d342"></script>
+    <script defer src="exhibition.js?v=9ce346c195"></script>
     <script defer src="fold-fallback.js?v=966c0f7899"></script>
     <script defer src="material.js?v=bb64564e67"></script>
     <script defer src="transit.js?v=bacbca225d"></script>
@@ -102,28 +102,40 @@
       <section id="works" aria-label="作品"></section>
     </main>
     <footer id="contact"></footer>
-    <dialog class="about-panel" id="about-dialog" aria-labelledby="about-title">
-      <header>
-        <span>ABOUT / 尚可</span
-        ><button type="button" data-close aria-label="关闭关于面板">×</button>
-      </header>
-      <div class="about-content">
-        <img src="assets/home/portrait.webp" alt="尚可的黑白侧身照" loading="lazy" />
-        <h2 id="about-title">“尚可”就好。</h2>
-        <p>我是尚可，来自云南。在东华大学，从纺织品设计走到视觉传达与数字媒体设计。</p>
-        <dl>
-          <div>
-            <dt>研究生</dt>
-            <dd>东华大学 · 服装与艺术设计学院<br />视觉传达与数字媒体设计</dd>
-          </div>
-          <div>
-            <dt>本科</dt>
-            <dd>东华大学 · 纺织学院<br />纺织品设计</dd>
-          </div>
-        </dl>
-        <a href="assets/home/profile.jpg" target="_blank" rel="noopener">阅读完整个人简介 ↗</a>
-        <a href="book.html">作品原册 ↗</a>
+    <dialog class="about-panel" id="about-dialog" aria-label="尚可个人简介">
+      <div class="about-tools">
+        <button type="button" data-close aria-label="关闭个人简介" autofocus>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
       </div>
+      <article class="about-sheet">
+        <img class="about-lettering" src="assets/home/about-me.svg" width="140" height="1049"
+          alt="ABOUT ME · 个人简介" draggable="false" />
+        <div class="about-content">
+          <img class="about-portrait" src="assets/home/shangke-profile.png" width="510" height="697"
+            alt="尚可 ShangKe" fetchpriority="low" draggable="false" />
+          <h2 id="about-title">视觉设计/品牌视觉/平面设计</h2>
+          <p class="about-bio"><strong>东华大学设计硕士在读，理工科本科背景。</strong>具备品牌活动视觉、VM陈列、展览视觉与导视设计实践经验以及跨学科融合视角，能够从需求理解、视觉输出到现场落地全流程协同推进项目。在复朗集团实习期间曾参与LANVIN、Wolford等品牌各项目和活动的筹备策划与现场执行，具有良好的审美能力以及对品牌调性、视觉设计与传播的实际理解。</p>
+          <section class="about-education" aria-label="教育经历">
+            <div class="about-degree">
+              <h3>东华大学 | 设计硕士</h3>
+              <svg viewBox="0 0 106 22" role="img" aria-label="2024 年 9 月至 2027 年 6 月">
+                <text x="0" y="18" textLength="105" lengthAdjust="spacingAndGlyphs">2024.09-2027.06</text>
+              </svg>
+            </div>
+            <p>服装与艺术设计学院 • 设计-视觉传达与数字媒体设计系<br />主修课程涵盖艺术设计学、品牌策略与视觉系统研究、文创开发与包装设计等<br />专业课程成绩均分：90</p>
+            <div class="about-degree">
+              <h3>东华大学 | 工学学士</h3>
+              <svg viewBox="0 0 106 22" role="img" aria-label="2019 年 9 月至 2023 年 6 月">
+                <text x="0" y="18" textLength="105" lengthAdjust="spacingAndGlyphs">2019.09-2023.06</text>
+              </svg>
+            </div>
+            <p>纺织学院 • 纺织工程-纺织品设计系</p>
+          </section>
+        </div>
+      </article>
     </dialog>
     <dialog class="reel-player" id="reel-player" aria-label="尚可作品放映">
       <header>

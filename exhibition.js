@@ -758,7 +758,7 @@
   contact.classList.add('exh-contact');
   contact.setAttribute('aria-labelledby', 'exh-contact-title');
   contact.innerHTML = `<canvas class="liquid" aria-hidden="true"></canvas>
-    <div class="exh-contact-head"><h2 id="exh-contact-title">联系尚可</h2><a href="mailto:18987015978@163.com">18987015978@163.com ↗</a></div>
+    <div class="exh-contact-head"><h2 id="exh-contact-title">联系方式</h2><a href="mailto:18987015978@163.com">18987015978@163.com ↗</a></div>
     <div class="exh-folders"><a href="book.html" class="exh-folder exh-folder-book" draggable="false"><span class="exh-folder-shape" aria-hidden="true"></span><span>作品原册</span></a><button type="button" class="exh-folder exh-party"><span class="exh-folder-shape" aria-hidden="true"></span><span>Party!</span></button></div>
     <div class="exh-paper" aria-hidden="true"></div><p class="exh-party-status" role="status"></p>
     <a class="exh-back" href="#top" aria-label="返回顶部"><span>↑</span><small>返回顶部</small></a>
