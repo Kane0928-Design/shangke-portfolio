@@ -12,6 +12,7 @@
   const brand = select('.wordmark'),
     title = select('.brand-title'),
     signature = select('.brand-byline'),
+    signatureSlot = select('.signature-slot'),
     cube = select('.solid'),
     surface = select('.reel-button');
   const orbit = select('.orbit-hint');
@@ -58,6 +59,8 @@
   let brandWidth = 1,
     available = 1,
     full = 1,
+    coverNameTop = 0,
+    coverNameScale = 1,
     coverRowBottom = 0,
     brandTop = 0,
     titleHeight = 1,
@@ -92,7 +95,13 @@
     const signStyle = getComputedStyle(sign);
     const signTop = screenH * coverCurtain - parseFloat(signStyle.bottom) - parseFloat(signStyle.height);
     const rowCenter = (titleBottom + signTop) / 2;
-    coverRowBottom = rowCenter + crossbar.offsetHeight / 2;
+    // Measure relative to the row so resize, restored scroll and sticky positioning
+    // all produce the same two endpoints, even halfway through the transition.
+    const row = crossbar.getBoundingClientRect();
+    const slot = signatureSlot.getBoundingClientRect();
+    coverNameTop = rowCenter - row.height / 2 + (slot.top - row.top);
+    coverNameScale = slot.width / signatureWidth;
+    coverRowBottom = rowCenter + row.height / 2;
     crossbar.style.setProperty('--crossbar-center', rowCenter + 'px');
 
     const distance = parseFloat(getComputedStyle(surface.parentElement).perspective);
@@ -135,7 +144,8 @@
     if (y !== lastPaint || playIntro !== null || stage.dataset.intro !== String(intro)) {
       lastPaint = y;
       stage.dataset.intro = String(intro);
-      const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0.04, 0.34, p);
+      // The wide title clears the center just ahead of the rising signature.
+      const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0, screenW < 721 ? .165 : .18, p);
       const small = Math.min(
         full,
         (screenW < 721 ? Math.min(132, screenW * 0.32) : Math.min(218, screenW * 0.19)) / brandWidth,
@@ -143,18 +153,17 @@
       const scale = full + (small - full) * shrink;
       header.style.setProperty('--brand-scale', scale);
       header.style.setProperty('--brand-offset', (available - full * brandWidth) * 0.5 * (1 - shrink) + 'px');
-      const navAlpha = ramp(screenW < 721 ? 0.84 : 0.64, 1, shrink);
+      const navAlpha = reduced ? ramp(.84, 1, shrink) : ramp(.175, .228, p);
       header.style.setProperty('--nav-visible', navAlpha);
-      // Reveal the navigation signature only once the shrinking title clears the center.
+      // Keep one SVG on the centerline. The header's difference blend follows
+      // the moving curtain, so the lettering needs no opacity handoff.
       const navScale = small * titleHeight / signatureHeight;
-      const navGap = (available - signatureWidth * navScale) / 2 - brandWidth * small;
-      const coverOverlap = (full * brandWidth + signatureWidth * navScale) / 2;
-      const clearance = navGap * shrink - coverOverlap * (1 - shrink);
-      const dock = ramp(0, Math.max(1, navGap), clearance);
-      const nameTop = brandTop + (reduced ? 0 : 7 * (1 - dock));
-      // In reduced motion the cover scrolls away naturally instead of fading.
-      signature.style.opacity = reduced && y < coverRowBottom ? 0 : dock;
-      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${navScale})`;
+      const travel = reduced ? Number(y >= coverRowBottom) : ramp(0, .222, p);
+      const startTop = reduced ? coverNameTop - y : coverNameTop;
+      const nameTop = startTop + (brandTop - startTop) * travel;
+      const nameScale = coverNameScale + (navScale - coverNameScale) * travel;
+      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameScale})`;
+      signature.style.opacity = 1;
       nav.inert = navAlpha < 0.15;
       nav.setAttribute('aria-hidden', String(nav.inert));
       const curtain = (coverCurtain + 0.25 * (1 - intro)) * (1 - ramp(0.001, 0.17, p));
@@ -167,10 +176,11 @@
       stage.style.setProperty('--mast-alpha', opacity);
       stage.style.setProperty('--sign-alpha', ramp(.92, 1, intro) * (1 - ramp(.005, .054, p)));
       stage.style.setProperty('--travel', p);
-      stage.style.setProperty('--note', ramp(0.098, 0.125, p) * (1 - ramp(0.254, 0.313, p)));
-      stage.style.setProperty('--note-zh', ramp(0.092, 0.181, p));
-      stage.style.setProperty('--note-rule', ramp(0.126, 0.19, p));
-      stage.style.setProperty('--note-en', ramp(0.106, 0.196, p));
+      const noteStart = screenH <= 520 ? .125 : .108;
+      stage.style.setProperty('--note', ramp(noteStart, noteStart + .027, p) * (1 - ramp(0.254, 0.313, p)));
+      stage.style.setProperty('--note-zh', ramp(noteStart, 0.181, p));
+      stage.style.setProperty('--note-rule', ramp(noteStart + .019, 0.19, p));
+      stage.style.setProperty('--note-en', ramp(noteStart + .012, 0.196, p));
       const smallObject = screenH <= 520 ? 0.205 : screenW < 721 ? Math.min(0.36, 0.21 * screenH / screenW) : 0.235;
       const size =
         smallObject * (0.6 + 0.4 * intro) -
@@ -217,6 +227,7 @@
     sizes.observe(brand);
     sizes.observe(title);
     sizes.observe(signature);
+    sizes.observe(signatureSlot);
     sizes.observe(sign);
     sizes.observe(crossbar);
   }

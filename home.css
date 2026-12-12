@@ -179,8 +179,8 @@
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
-.cover-name {
-  /* Let the Chinese line determine the width of the two-line signature. */
+.signature-slot {
+  /* Reserve the starting box of the single, fixed ShangKe mark. */
   contain: inline-size;
   width: 102%;
   max-width: none;
