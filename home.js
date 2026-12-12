@@ -340,11 +340,14 @@
   }
   async function closeAbout() {
     if (!about.open || about.classList.contains('closing')) return;
+    // Closing during the entrance should reverse from the current position.
+    about.style.setProperty('--about-exit-start', getComputedStyle(about).transform);
     about.classList.add('closing');
     if (!preference.matches && about.getAnimations)
       await Promise.allSettled(about.getAnimations().map(anim => anim.finished));
     about.close();
     about.classList.remove('closing');
+    about.style.removeProperty('--about-exit-start');
     if (location.hash === '#about') history.replaceState(history.state, '', location.pathname + location.search);
   }
   document.addEventListener('click', (e) => {

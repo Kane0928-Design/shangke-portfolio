@@ -631,6 +631,7 @@
 }
 .about-panel.closing {
   animation: about-out 0.25s ease-in both;
+  --about-play: paused;
 }
 @keyframes about-in {
   from {
@@ -641,8 +642,69 @@
   }
 }
 @keyframes about-out {
+  from {
+    transform: var(--about-exit-start, none);
+  }
   to {
     transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The upright lettering stays on the panel while the copy rises into place. */
+  .about-panel[open] .about-lettering {
+    animation: about-unveil .68s cubic-bezier(.22,.72,.22,1) .06s backwards var(--about-play, running);
+  }
+  .about-panel[open] :is(.about-portrait, #about-title, .about-bio, .about-education > *) {
+    animation: about-rise .56s cubic-bezier(.2,.8,.2,1) var(--about-delay) backwards var(--about-play, running);
+  }
+  .about-portrait {
+    --about-delay: .11s;
+    --about-lift: 4cqw;
+  }
+  #about-title {
+    --about-delay: .2s;
+    --about-lift: 110%;
+  }
+  .about-bio {
+    --about-delay: .28s;
+  }
+  .about-education {
+    --about-delay: .4s;
+    --about-lift: 3.8cqw;
+    --rule: max(1px, .35cqw);
+    position: relative;
+    border-color: transparent;
+  }
+  .about-panel[open] .about-education::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--rule)) 0 auto;
+    height: var(--rule);
+    background: #cecece;
+    transform-origin: left;
+    animation: about-rule .46s cubic-bezier(.2,.8,.2,1) .35s backwards var(--about-play, running);
+  }
+  .about-education > :nth-child(n + 3) {
+    --about-delay: .48s;
+  }
+}
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--about-lift, 6cqw));
+  }
+}
+@keyframes about-unveil {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes about-rule {
+  from {
+    transform: scaleX(0);
   }
 }
 .reel-player {
