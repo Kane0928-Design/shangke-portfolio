@@ -183,7 +183,7 @@
 .opening-sign {
   position: absolute;
   left: 50%;
-  bottom: clamp(3px, .5svh, 6px);
+  bottom: calc(clamp(3px, .5svh, 6px) + 5px);
   width: min(16vw, 25.5svh, 305px);
   height: auto;
   pointer-events: none;
