@@ -56,7 +56,8 @@
   height: auto;
   pointer-events: none;
   transform-origin: top center;
-  transform: translate3d(-50%, 20vw, 0) scale(.5);
+  opacity: 0;
+  transform: translateX(-50%);
   filter: drop-shadow(0 0 .45px #f5f4edcc);
   will-change: transform;
 }
@@ -170,8 +171,22 @@
   pointer-events: auto;
 }
 .home-crossbar h1 {
+  display: grid;
+  justify-items: center;
+  row-gap: .7em;
   font: inherit;
+  line-height: 1.1;
   letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.cover-name {
+  /* Let the Chinese line determine the width of the two-line signature. */
+  contain: inline-size;
+  width: 102%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 268 / 71;
+  pointer-events: none;
 }
 .home-crossbar > :first-child,
 .screen-foot > :first-child {

@@ -58,8 +58,7 @@
   let brandWidth = 1,
     available = 1,
     full = 1,
-    coverScale = 1,
-    nameGap = 0,
+    coverRowBottom = 0,
     brandTop = 0,
     titleHeight = 1,
     signatureWidth = 1,
@@ -87,14 +86,14 @@
     trackH = track.offsetHeight;
     available = screenW * (screenW < 721 ? 0.94 : 0.969);
     full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
-    coverScale = clamp(134 * full * brandWidth / 1890, 54, 134) / signatureWidth;
-    nameGap = clamp(screenW * .004, 3, 8);
 
     // Center in the settled cover gap, independent of the scroll and fade animations.
-    const nameBottom = brandTop + titleHeight * full + nameGap + signatureHeight * coverScale;
+    const titleBottom = brandTop + titleHeight * full;
     const signStyle = getComputedStyle(sign);
     const signTop = screenH * coverCurtain - parseFloat(signStyle.bottom) - parseFloat(signStyle.height);
-    crossbar.style.setProperty('--crossbar-center', (nameBottom + signTop) / 2 + 'px');
+    const rowCenter = (titleBottom + signTop) / 2;
+    coverRowBottom = rowCenter + crossbar.offsetHeight / 2;
+    crossbar.style.setProperty('--crossbar-center', rowCenter + 'px');
 
     const distance = parseFloat(getComputedStyle(surface.parentElement).perspective);
     nearPlane = distance > 0 ? cube.offsetWidth / (2 * distance) : 0;
@@ -146,15 +145,16 @@
       header.style.setProperty('--brand-offset', (available - full * brandWidth) * 0.5 * (1 - shrink) + 'px');
       const navAlpha = ramp(screenW < 721 ? 0.84 : 0.64, 1, shrink);
       header.style.setProperty('--nav-visible', navAlpha);
-      // Keep ShangKe centered below the title until there is room beside it.
+      // Reveal the navigation signature only once the shrinking title clears the center.
       const navScale = small * titleHeight / signatureHeight;
-      const nameScale = coverScale + (navScale - coverScale) * ramp(.29, 1, shrink);
       const navGap = (available - signatureWidth * navScale) / 2 - brandWidth * small;
       const coverOverlap = (full * brandWidth + signatureWidth * navScale) / 2;
       const clearance = navGap * shrink - coverOverlap * (1 - shrink);
       const dock = ramp(0, Math.max(1, navGap), clearance);
-      const nameTop = brandTop + (titleHeight * scale + nameGap) * (1 - dock);
-      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameScale})`;
+      const nameTop = brandTop + (reduced ? 0 : 7 * (1 - dock));
+      // In reduced motion the cover scrolls away naturally instead of fading.
+      signature.style.opacity = reduced && y < coverRowBottom ? 0 : dock;
+      signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${navScale})`;
       nav.inert = navAlpha < 0.15;
       nav.setAttribute('aria-hidden', String(nav.inert));
       const curtain = (coverCurtain + 0.25 * (1 - intro)) * (1 - ramp(0.001, 0.17, p));
@@ -218,6 +218,7 @@
     sizes.observe(title);
     sizes.observe(signature);
     sizes.observe(sign);
+    sizes.observe(crossbar);
   }
   preference.addEventListener('change', () => {
     lastPaint = -1;
