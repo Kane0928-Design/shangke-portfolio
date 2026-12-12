@@ -253,7 +253,6 @@
   display: flex;
   position: relative;
   align-items: baseline;
-  gap: 12px;
   min-height: 42px;
   line-height: 1.19;
   letter-spacing: -0.05em;
@@ -262,12 +261,6 @@
   transition: filter 0.25s ease, opacity 0.25s ease;
   font-size: clamp(26px, min(3.25vw, 7.5svh), 62px);
   font-weight: 480;
-}
-.exh-index-link small {
-  font-size: clamp(12px, 0.9vw, 15px);
-  font-weight: 430;
-  letter-spacing: 0.02em;
-  opacity: 0.8;
 }
 .exh-index-link:is(:hover, :focus-visible) span {
   text-decoration: underline;
@@ -734,9 +727,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
   .exh-index-link {
     align-items: center;
     min-height: 43px;
-  }
-  .exh-index-link small {
-    font-size: 12px;
   }
   .exh-contact {
     padding-top: 50px !important;

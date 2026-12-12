@@ -221,7 +221,7 @@
   // Every project also has its own ordinary link outside the scroll experience.
   cases.forEach((project, index) => {
     const row = link(projectURL(project), '', 'exh-index-link');
-    row.append(make('span', '', project.kind), make('small', '', project.title));
+    row.append(make('span', '', project.kind));
     row.addEventListener('pointerenter', () => highlightDirectoryRow(index));
     row.addEventListener('focus', () => highlightDirectoryRow(index));
     row.addEventListener('pointerdown', () => highlightDirectoryRow(index));
