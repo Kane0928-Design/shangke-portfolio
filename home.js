@@ -52,7 +52,7 @@
     wantX = 0,
     wantY = 0;
   let brandWidth = 1,
-    brandTypeSize = 100,
+    brandHeight = 1,
     screenW = 0,
     screenH = 0,
     trackH = 0,
@@ -65,7 +65,7 @@
   let nearPlane = 0;
   function metrics() {
     brandWidth = Math.max(1, brand.offsetWidth);
-    brandTypeSize = parseFloat(getComputedStyle(brand).fontSize);
+    brandHeight = Math.max(1, brand.offsetHeight);
     screenW = document.documentElement.clientWidth;
     screenH = stage.offsetHeight || innerHeight;
     trackH = track.offsetHeight;
@@ -109,9 +109,13 @@
     if (y !== lastPaint || playIntro !== null || stage.dataset.intro !== String(intro)) {
       lastPaint = y;
       stage.dataset.intro = String(intro);
-      const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0.085, 0.34, p);
+      const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0.04, 0.34, p);
       const available = screenW * (screenW < 721 ? 0.94 : 0.969);
-      const full = Math.min(available / brandWidth, screenH * 0.322 / brandTypeSize);
+      const full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
+      stage.style.setProperty('--brand-clearance', full * brandHeight + Math.max(17, screenH * 0.04) + 'px');
+      // Clear the left side before the Chinese motto slides through it.
+      const byline = reduced ? 1 - ramp(0.2, 0.75, shrink) : 1 - ramp(0.04, 0.103, p);
+      header.style.setProperty('--byline-alpha', byline);
       const small = Math.min(
         full,
         (screenW < 721 ? Math.min(132, screenW * 0.36) : Math.min(218, screenW * 0.19)) / brandWidth,
@@ -256,7 +260,7 @@
   if (intro === 0) {
     slate.hidden = false;
     let ready = 0;
-    const critical = [...document.querySelectorAll('.facet img')].slice(0, 4);
+    const critical = [...document.querySelectorAll('.wordmark img, .opening-sign'), ...document.querySelectorAll('.facet img')];
     const label = select('.load-no', slate);
     const load = Promise.allSettled(
       critical.map((image) =>

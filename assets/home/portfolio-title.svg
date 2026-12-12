@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1890" height="351" viewBox="14 12.5 1890 351">
+<defs><g id="letters">
+<path d="M14.171 271.222C49.592 269.574 52.887 262.573 52.887 230.034L52.887 66.108C52.887 33.158 52.887 26.98 16.642 25.332L16.642 19.154L114.256 19.154C140.205 19.154 204.045 22.449 204.045 90.821C204.045 150.954 146.795 175.667 108.078 171.548L75.128 162.487L75.128 230.858C75.128 262.984 78.012 268.751 120.023 271.222L120.023 276.988L14.171 276.988L14.171 271.222ZM75.128 153.425C79.659 155.485 90.78 159.603 110.138 159.603C146.795 159.603 176.862 140.657 176.862 92.88C176.862 47.985 150.913 27.392 100.253 27.392C89.132 27.392 82.954 27.392 79.247 28.215C76.364 28.627 75.128 29.863 75.128 38.512L75.128 153.425Z"/>
+<path d="M494.234 144.364C494.234 226.327 428.746 283.166 350.489 283.166C275.116 283.166 214.158 227.563 214.158 151.366C214.158 82.171 267.702 12.976 359.551 12.976C428.334 12.976 494.234 64.46 494.234 144.364M242.99 139.422C242.99 219.737 293.651 273.281 360.375 273.281C415.978 273.281 466.227 234.977 466.227 161.663C466.227 68.167 413.918 22.861 347.607 22.861C292.827 23.273 242.99 59.93 242.99 139.422"/>
+<path d="M477.514 271.222C514.171 269.574 517.466 262.573 517.466 230.034L517.466 64.872C517.466 32.334 514.171 27.803 479.573 25.332L479.573 19.154L576.776 19.154C617.552 19.154 662.034 31.511 662.034 84.23C662.034 119.24 643.5 139.833 611.785 154.249C618.375 167.017 635.674 193.377 648.442 210.676C668.212 234.977 697.044 270.398 718.049 275.341L716.814 280.695C679.333 280.695 659.563 278.635 597.37 176.903C587.073 162.075 574.717 161.663 539.707 161.663L539.707 230.034C539.707 262.573 543.002 269.574 578.423 271.222L578.423 276.988L477.514 276.988L477.514 271.222ZM564.831 153.425C588.721 153.425 603.96 150.131 615.081 141.069C628.672 130.361 636.498 113.885 636.498 90.409C636.498 46.338 608.079 27.392 565.243 27.392C554.123 27.392 547.121 27.803 543.414 28.215C541.355 28.215 539.707 29.451 539.707 37.277L539.707 153.425L564.831 153.425Z"/>
+<path d="M753.051 271.222C794.238 269.163 797.122 262.161 797.122 230.858L797.122 29.039L771.586 29.039C717.63 29.039 712.275 38.1 699.919 81.347L693.329 81.347C694.209 70.271 695.342 55.922 696.212 44.845C696.687 38.803 697.714 25.676 698.185 19.634C700.726 19.609 703.266 19.583 705.806 19.557C712.768 19.423 719.729 19.288 726.691 19.154L892.677 19.154L918.877 19.154C918.835 22.412 918.792 25.671 918.749 28.929C915.166 28.971 911.584 29.013 908.002 29.054C903.461 29.096 898.921 29.138 894.38 29.179C881.319 29.133 868.257 29.086 855.196 29.039L818.539 29.039L818.539 230.858C818.539 262.161 821.422 269.163 864.257 271.222L864.257 276.988L753.051 276.988L753.051 271.222Z"/>
+<path d="M910.794 271.222C945.391 269.574 948.686 262.573 948.686 232.505L948.686 63.636C948.692 59.178 947.928 52.902 944.368 46.675C937.466 34.603 923.806 29.269 913.313 28.992C912.262 28.964 911.382 28.991 910.757 29.022C910.769 25.733 910.782 22.443 910.794 19.154L1085.84 19.154C1085.84 41.395 1087.9 62.813 1089.548 82.583L1082.134 83.407C1074.308 39.748 1063.599 29.039 1016.234 29.039L981.637 29.039C970.927 29.039 970.103 29.863 970.103 40.572L970.103 140.657L1017.469 140.657C1056.185 140.657 1059.48 136.951 1066.482 109.355L1073.484 109.355L1073.484 189.259L1066.482 189.259C1059.48 157.133 1056.185 152.19 1017.469 152.19L970.103 152.19L970.103 232.505C970.103 262.573 973.811 269.163 1015.41 271.222L1015.41 276.988L910.794 276.988L910.794 271.222Z"/>
+<path d="M1375.262 144.364C1375.262 226.327 1309.773 283.166 1231.517 283.166C1156.145 283.166 1095.188 227.563 1095.188 151.366C1095.188 82.171 1148.732 12.976 1240.579 12.976C1309.362 12.976 1375.262 64.46 1375.262 144.364M1124.018 139.422C1124.018 219.737 1174.679 273.281 1241.403 273.281C1297.006 273.281 1347.254 234.977 1347.254 161.663C1347.254 68.167 1294.947 22.861 1228.634 22.861C1173.855 23.273 1124.018 59.93 1124.018 139.422"/>
+<path d="M1537.082 266.678C1537.439 268.095 1537.89 269.619 1538.463 271.222C1539.236 273.388 1540.093 275.313 1540.943 276.988L1361.778 276.988L1361.778 271.222C1396.787 269.574 1399.67 262.573 1399.67 227.975L1399.67 66.108C1399.67 33.982 1396.787 26.98 1360.13 24.921L1360.13 19.154L1462.275 19.154L1462.275 24.921C1424.795 26.98 1421.087 33.982 1421.087 66.108L1421.087 222.209C1421.087 242.4 1423.202 253.517 1429.63 259.635C1440.252 269.745 1487.63 266.394 1472.983 267.103C1472.983 267.103 1486.225 267.136 1496.78 267.053C1502.046 267.012 1509.698 266.918 1519.087 266.678L1537.082 266.678Z"/>
+<path d="M1537.082 266.678L1537.082 266.678C1531.977 266.806 1547.33 266.801 1552.39 266.116C1558.418 265.299 1566.857 264.156 1571.948 257.868C1574.769 254.382 1575.497 250.635 1576.634 244.746C1577.3 241.296 1577.654 233.455 1577.592 226.956C1577.067 172.316 1577.592 120.75 1577.592 66.108C1577.592 33.982 1574.297 26.98 1538.463 24.921L1538.463 19.154L1638.138 19.154L1638.138 24.921C1602.716 26.98 1599.009 33.982 1599.009 66.108L1599.009 230.034C1599.009 262.573 1602.716 269.574 1638.138 271.222L1638.138 276.988L1538.463 276.988C1538.003 273.551 1537.542 270.115 1537.082 266.678"/>
+<path d="M1903.499 144.364C1903.499 226.327 1838.01 283.166 1759.754 283.166C1684.381 283.166 1623.424 227.563 1623.424 151.366C1623.424 82.171 1676.968 12.976 1768.816 12.976C1837.599 12.976 1903.499 64.46 1903.499 144.364M1652.255 139.422C1652.255 219.737 1702.916 273.281 1769.64 273.281C1825.243 273.281 1875.491 234.977 1875.491 161.663C1875.491 68.167 1823.184 22.861 1756.871 22.861C1702.092 23.273 1652.255 59.93 1652.255 139.422"/>
+</g></defs>
+<mask id="depth" maskUnits="userSpaceOnUse" x="14" y="12.5" width="1890" height="351">
+<use xlink:href="#letters" y="74.730" fill="#010101"/>
+<use xlink:href="#letters" y="74.247" fill="#030303"/>
+<use xlink:href="#letters" y="73.282" fill="#040404"/>
+<use xlink:href="#letters" y="72.799" fill="#050505"/>
+<use xlink:href="#letters" y="72.317" fill="#080808"/>
+<use xlink:href="#letters" y="71.834" fill="#090909"/>
+<use xlink:href="#letters" y="70.869" fill="#0c0c0c"/>
+<use xlink:href="#letters" y="70.386" fill="#0d0d0d"/>
+<use xlink:href="#letters" y="69.903" fill="#0e0e0e"/>
+<use xlink:href="#letters" y="68.938" fill="#0f0f0f"/>
+<use xlink:href="#letters" y="67.973" fill="#121212"/>
+<use xlink:href="#letters" y="67.007" fill="#141414"/>
+<use xlink:href="#letters" y="66.525" fill="#131313"/>
+<use xlink:href="#letters" y="66.042" fill="#151515"/>
+<use xlink:href="#letters" y="65.560" fill="#161616"/>
+<use xlink:href="#letters" y="65.077" fill="#191919"/>
+<use xlink:href="#letters" y="64.112" fill="#1b1b1b"/>
+<use xlink:href="#letters" y="63.146" fill="#1d1d1d"/>
+<use xlink:href="#letters" y="62.664" fill="#1e1e1e"/>
+<use xlink:href="#letters" y="61.698" fill="#212121"/>
+<use xlink:href="#letters" y="60.733" fill="#232323"/>
+<use xlink:href="#letters" y="60.250" fill="#242424"/>
+<use xlink:href="#letters" y="59.768" fill="#262626"/>
+<use xlink:href="#letters" y="58.802" fill="#292929"/>
+<use xlink:href="#letters" y="57.837" fill="#2b2b2b"/>
+<use xlink:href="#letters" y="56.872" fill="#2e2e2e"/>
+<use xlink:href="#letters" y="56.389" fill="#303030"/>
+<use xlink:href="#letters" y="55.907" fill="#313131"/>
+<use xlink:href="#letters" y="54.941" fill="#333333"/>
+<use xlink:href="#letters" y="54.459" fill="#353535"/>
+<use xlink:href="#letters" y="53.493" fill="#373737"/>
+<use xlink:href="#letters" y="53.011" fill="#383838"/>
+<use xlink:href="#letters" y="52.528" fill="#3a3a3a"/>
+<use xlink:href="#letters" y="52.045" fill="#3b3b3b"/>
+<use xlink:href="#letters" y="51.563" fill="#3d3d3d"/>
+<use xlink:href="#letters" y="51.080" fill="#3e3e3e"/>
+<use xlink:href="#letters" y="50.597" fill="#404040"/>
+<use xlink:href="#letters" y="49.632" fill="#424242"/>
+<use xlink:href="#letters" y="49.150" fill="#434343"/>
+<use xlink:href="#letters" y="48.667" fill="#454545"/>
+<use xlink:href="#letters" y="48.184" fill="#474747"/>
+<use xlink:href="#letters" y="47.219" fill="#494949"/>
+<use xlink:href="#letters" y="46.736" fill="#4a4a4a"/>
+<use xlink:href="#letters" y="46.254" fill="#4c4c4c"/>
+<use xlink:href="#letters" y="45.771" fill="#4d4d4d"/>
+<use xlink:href="#letters" y="45.288" fill="#4f4f4f"/>
+<use xlink:href="#letters" y="44.323" fill="#525252"/>
+<use xlink:href="#letters" y="43.840" fill="#535353"/>
+<use xlink:href="#letters" y="43.358" fill="#545454"/>
+<use xlink:href="#letters" y="42.875" fill="#555555"/>
+<use xlink:href="#letters" y="42.392" fill="#575757"/>
+<use xlink:href="#letters" y="41.910" fill="#585858"/>
+<use xlink:href="#letters" y="41.427" fill="#5a5a5a"/>
+<use xlink:href="#letters" y="40.944" fill="#5b5b5b"/>
+<use xlink:href="#letters" y="40.462" fill="#5c5c5c"/>
+<use xlink:href="#letters" y="39.979" fill="#5d5d5d"/>
+<use xlink:href="#letters" y="39.497" fill="#5f5f5f"/>
+<use xlink:href="#letters" y="38.531" fill="#626262"/>
+<use xlink:href="#letters" y="37.566" fill="#646464"/>
+<use xlink:href="#letters" y="37.083" fill="#656565"/>
+<use xlink:href="#letters" y="36.601" fill="#676767"/>
+<use xlink:href="#letters" y="36.118" fill="#696969"/>
+<use xlink:href="#letters" y="35.153" fill="#6d6d6d"/>
+<use xlink:href="#letters" y="34.670" fill="#6e6e6e"/>
+<use xlink:href="#letters" y="34.188" fill="#6f6f6f"/>
+<use xlink:href="#letters" y="33.705" fill="#707070"/>
+<use xlink:href="#letters" y="33.222" fill="#727272"/>
+<use xlink:href="#letters" y="32.740" fill="#737373"/>
+<use xlink:href="#letters" y="32.257" fill="#757575"/>
+<use xlink:href="#letters" y="31.292" fill="#787878"/>
+<use xlink:href="#letters" y="30.326" fill="#7a7a7a"/>
+<use xlink:href="#letters" y="29.844" fill="#7b7b7b"/>
+<use xlink:href="#letters" y="29.361" fill="#7d7d7d"/>
+<use xlink:href="#letters" y="28.878" fill="#7e7e7e"/>
+<use xlink:href="#letters" y="28.396" fill="#808080"/>
+<use xlink:href="#letters" y="27.913" fill="#838383"/>
+<use xlink:href="#letters" y="26.948" fill="#858585"/>
+<use xlink:href="#letters" y="26.465" fill="#868686"/>
+<use xlink:href="#letters" y="25.982" fill="#878787"/>
+<use xlink:href="#letters" y="25.500" fill="#898989"/>
+<use xlink:href="#letters" y="25.017" fill="#8b8b8b"/>
+<use xlink:href="#letters" y="24.535" fill="#8c8c8c"/>
+<use xlink:href="#letters" y="24.052" fill="#8e8e8e"/>
+<use xlink:href="#letters" y="23.569" fill="#8f8f8f"/>
+<use xlink:href="#letters" y="23.087" fill="#919191"/>
+<use xlink:href="#letters" y="22.604" fill="#929292"/>
+<use xlink:href="#letters" y="22.121" fill="#949494"/>
+<use xlink:href="#letters" y="21.639" fill="#959595"/>
+<use xlink:href="#letters" y="21.156" fill="#979797"/>
+<use xlink:href="#letters" y="20.673" fill="#989898"/>
+<use xlink:href="#letters" y="20.191" fill="#9b9b9b"/>
+<use xlink:href="#letters" y="19.708" fill="#9d9d9d"/>
+<use xlink:href="#letters" y="19.225" fill="#9e9e9e"/>
+<use xlink:href="#letters" y="18.743" fill="#a1a1a1"/>
+<use xlink:href="#letters" y="18.260" fill="#a3a3a3"/>
+<use xlink:href="#letters" y="17.777" fill="#a6a6a6"/>
+<use xlink:href="#letters" y="17.295" fill="#a7a7a7"/>
+<use xlink:href="#letters" y="16.812" fill="#a9a9a9"/>
+<use xlink:href="#letters" y="16.330" fill="#ababab"/>
+<use xlink:href="#letters" y="15.847" fill="#aeaeae"/>
+<use xlink:href="#letters" y="15.364" fill="#afafaf"/>
+<use xlink:href="#letters" y="14.399" fill="#b1b1b1"/>
+<use xlink:href="#letters" y="13.916" fill="#b3b3b3"/>
+<use xlink:href="#letters" y="13.434" fill="#b5b5b5"/>
+<use xlink:href="#letters" y="12.951" fill="#b8b8b8"/>
+<use xlink:href="#letters" y="12.468" fill="#b9b9b9"/>
+<use xlink:href="#letters" y="11.986" fill="#bcbcbc"/>
+<use xlink:href="#letters" y="11.503" fill="#bfbfbf"/>
+<use xlink:href="#letters" y="11.020" fill="#c0c0c0"/>
+<use xlink:href="#letters" y="10.538" fill="#c4c4c4"/>
+<use xlink:href="#letters" y="9.572" fill="#c8c8c8"/>
+<use xlink:href="#letters" y="9.090" fill="#cacaca"/>
+<use xlink:href="#letters" y="8.607" fill="#cdcdcd"/>
+<use xlink:href="#letters" y="8.124" fill="#cfcfcf"/>
+<use xlink:href="#letters" y="7.642" fill="#d3d3d3"/>
+<use xlink:href="#letters" y="7.159" fill="#d5d5d5"/>
+<use xlink:href="#letters" y="6.677" fill="#d9d9d9"/>
+<use xlink:href="#letters" y="6.194" fill="#dadada"/>
+<use xlink:href="#letters" y="5.711" fill="#dedede"/>
+<use xlink:href="#letters" y="5.229" fill="#e0e0e0"/>
+<use xlink:href="#letters" y="4.746" fill="#e4e4e4"/>
+<use xlink:href="#letters" y="4.263" fill="#e5e5e5"/>
+<use xlink:href="#letters" y="3.781" fill="#e9e9e9"/>
+<use xlink:href="#letters" y="3.298" fill="#ededed"/>
+<use xlink:href="#letters" y="2.815" fill="#efefef"/>
+<use xlink:href="#letters" y="2.333" fill="#f2f2f2"/>
+<use xlink:href="#letters" y="1.850" fill="#f4f4f4"/>
+<use xlink:href="#letters" y="1.367" fill="#f8f8f8"/>
+<use xlink:href="#letters" y="0.885" fill="#fafafa"/>
+<use xlink:href="#letters" y="0.402" fill="#fdfdfd"/>
+<use xlink:href="#letters" fill="white"/>
+</mask>
+<rect x="14" y="12.5" width="1890" height="351" fill="#f5f4ed" mask="url(#depth)"/>
+</svg>
