@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111114" />
+    <meta
+      name="description"
+      content="尚可 2023—2026 视觉设计作品集。六个关于器物、字形、品牌、包装与空间的项目。"
+    />
+    <title>Shang Ke ’26 — 尚可设计作品集</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="folio.css?v=f23e68d7c1" />
+    <link rel="stylesheet" href="home.css?v=f89d086631" />
+    <link rel="stylesheet" href="material.css?v=5e6339b595" />
+    <link rel="stylesheet" href="exhibition.css?v=cda253750a" />
+    <link rel="stylesheet" href="transit.css?v=719ce1fe70" />
+    <link rel="preload" as="image" href="assets/signatures/tongling.webp" />
+    <script defer src="data.js?v=993846d512"></script>
+    <script defer src="folio.js?v=038f48f50f"></script>
+    <script defer src="exhibition.js?v=0d1e82d342"></script>
+    <script defer src="fold-fallback.js?v=966c0f7899"></script>
+    <script defer src="material.js?v=bb64564e67"></script>
+    <script defer src="transit.js?v=bacbca225d"></script>
+    <script defer src="home.js?v=d3c8ec117d"></script>
+  </head>
+  <body class="motion-home" id="top">
+    <a class="skip" href="#works">跳至项目</a>
+    <div class="opening-slate" aria-hidden="true" hidden>
+      <span>SHANG KE</span><span class="load-no">( 00% )</span><span>FOLIO ’26</span>
+    </div>
+    <header class="float-header">
+      <a class="wordmark" href="#top" aria-label="尚可，返回首页"
+        ><span>SHAN</span><em>G</em><span class="name-gap"> K</span><em>E</em
+        ><em class="year">’26</em></a
+      >
+      <nav class="mini-nav" aria-label="主导航">
+        <a class="roll" href="#works" data-roll="Works">作品</a
+        ><button type="button" class="roll" data-about data-roll="About">关于</button
+        ><a class="roll" href="#contact" data-roll="Contact">联系</a>
+      </nav>
+    </header>
+    <main>
+      <section class="opening-scroll" aria-label="尚可视觉设计作品集">
+        <div class="opening-screen">
+          <div class="silver-stage"><canvas class="liquid" aria-hidden="true"></canvas></div>
+          <div class="black-stage"></div>
+          <div class="reel-floor"></div>
+          <div class="folio-marquee" aria-hidden="true">
+            <div>
+              <i>Selected</i> Works&nbsp; <i>Selected</i> Works&nbsp; <i>Selected</i> Works&nbsp;
+              <i>Selected</i> Works&nbsp;
+            </div>
+          </div>
+          <div class="home-crossbar">
+            <button class="roll" data-roll="About" type="button" data-about>（关于）</button>
+            <h1>尚可 · 视觉设计作品集</h1>
+            <a class="roll" data-roll="Contact" href="#contact">（联系）</a>
+          </div>
+          <div class="craft-note" role="img" aria-label="“尚可”就好　Be Yourself.">
+            <span class="motto-zh"></span>
+            <span class="motto-rule"></span>
+            <span class="motto-en"></span>
+          </div>
+          <div class="object-dock">
+            <button class="reel-button" type="button" aria-label="拖动旋转六面项目封面，点击播放作品">
+              <span class="solid" aria-hidden="true">
+                <span class="facet front-face">
+                  <img src="assets/signatures/tongling.webp" alt="" fetchpriority="high" />
+                </span>
+                <span class="facet right-face"><img src="assets/signatures/zoo.webp" alt="" /></span>
+                <span class="facet back-face"><img src="assets/signatures/lace.webp" alt="" /></span>
+                <span class="facet left-face"><img src="assets/signatures/horse.webp" alt="" /></span>
+                <span class="facet top-face"><img src="assets/signatures/coffee.webp" alt="" /></span>
+                <span class="facet bottom-face"><img src="assets/signatures/archive.webp" alt="" /></span>
+              </span>
+            </button>
+          </div>
+          <span class="orbit-hint" aria-hidden="true"></span>
+          <div class="opening-sign"><span>VISUAL</span><em> Folio</em></div>
+          <div class="screen-foot">
+            <span>2023 — 2026</span
+            ><a id="down-reel" class="foot-turn" href="#motto">向下滚动 <span>↓</span></a
+            ><span>上海 · SHANGHAI</span>
+          </div>
+        </div>
+        <span id="motto" class="motto-stop" aria-hidden="true"></span>
+        <span id="reel-stop" class="reel-stop" aria-hidden="true"></span>
+      </section>
+      <section class="quiet-reel" aria-label="作品放映">
+        <img class="quiet-motto" src="assets/home/be-yourself.svg" alt="“尚可”就好　Be Yourself." />
+        <button class="reel-start" type="button">
+          <img src="assets/plates/tongling/hero.webp" alt="铜陵印象礼盒及饰品" /><span
+            >播放作品放映 ↗</span
+          >
+        </button>
+      </section>
+      <section id="works" aria-label="作品"></section>
+    </main>
+    <footer id="contact"></footer>
+    <dialog class="about-panel" id="about-dialog" aria-labelledby="about-title">
+      <header>
+        <span>ABOUT / 尚可</span
+        ><button type="button" data-close aria-label="关闭关于面板">×</button>
+      </header>
+      <div class="about-content">
+        <img src="assets/home/portrait.webp" alt="尚可的黑白侧身照" loading="lazy" />
+        <h2 id="about-title">“尚可”就好。</h2>
+        <p>我是尚可，来自云南。在东华大学，从纺织品设计走到视觉传达与数字媒体设计。</p>
+        <dl>
+          <div>
+            <dt>研究生</dt>
+            <dd>东华大学 · 服装与艺术设计学院<br />视觉传达与数字媒体设计</dd>
+          </div>
+          <div>
+            <dt>本科</dt>
+            <dd>东华大学 · 纺织学院<br />纺织品设计</dd>
+          </div>
+        </dl>
+        <a href="assets/home/profile.jpg" target="_blank" rel="noopener">阅读完整个人简介 ↗</a>
+        <a href="book.html">作品原册 ↗</a>
+      </div>
+    </dialog>
+    <dialog class="reel-player" id="reel-player" aria-label="尚可作品放映">
+      <header>
+        <span>WORK REEL / 尚可</span
+        ><button data-close type="button" aria-label="关闭放映">关闭 ×</button>
+      </header>
+      <div class="reel-mount" aria-live="off">
+        <img class="reel-image" alt="" aria-hidden="true" /><img class="reel-image" alt="" aria-hidden="true" />
+      </div>
+      <div class="playback">
+        <a class="reel-project" href="project.html?id=tongling"></a>
+        <div class="reel-transport">
+          <button type="button" class="reel-prev" aria-label="上一组">←</button
+          ><button type="button" class="reel-play">暂停</button
+          ><button type="button" class="reel-next" aria-label="下一组">→</button>
+        </div>
+      </div>
+      <div class="reel-chapters" aria-label="放映章节"></div>
+    </dialog>
+    <noscript
+      ><main class="fallback"><a href="book.html">打开作品集原册</a></main></noscript
+    >
+  </body>
+</html>
