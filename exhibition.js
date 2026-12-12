@@ -161,14 +161,12 @@
   works.innerHTML = `<div class="exh-runway"><div class="exh-pin">
     <h2 class="exh-title" id="exh-title" lang="en"><svg viewBox="0 0 370.5148 76.1435" focusable="false"><title>PROJECTS</title><use href="#art-projects"/></svg></h2>
     <div class="exh-trail" aria-label="项目预览卡，共 ${cases.length} 项"></div>
-    <div class="exh-top"><span>作品选集</span><a href="#exh-directory">项目目录 ↘</a></div>
     <div class="exh-stepper"><button type="button" aria-label="上一个项目">←</button><span class="exh-count">01 / ${number(cases.length)}</span><button type="button" aria-label="下一个项目">→</button></div>
   </div></div><div class="exh-directory" id="exh-directory"><div class="exh-directory-inner"><h2>项目目录</h2><nav aria-label="直接进入完整项目" class="exh-index-links"></nav></div></div>`;
   const runway = works.querySelector('.exh-runway');
   const stage = works.querySelector('.exh-pin');
   const trail = works.querySelector('.exh-trail');
   const meter = works.querySelector('.exh-count');
-  const topLinks = works.querySelector('.exh-top');
   const stepper = works.querySelector('.exh-stepper');
   const [previousCase, nextCase] = works.querySelectorAll('.exh-stepper button');
   let selectedCase = 0,
@@ -559,7 +557,7 @@
   function layout(immediate = false) {
     if (preview.open) return;
     if (motion.matches) {
-      stepper.inert = topLinks.inert = false;
+      stepper.inert = false;
       cards.forEach((card) => {
         card.tabIndex = 0;
         card.inert = false;
@@ -601,7 +599,7 @@
     const floor = narrow ? 0.54 : compact ? 0.55 : Math.min(0.69, 0.84 - (0.38 * cardHeight) / height);
     const rotationScale = narrow ? 0.73 : compact ? 0.78 : 1;
     stage.style.setProperty('--exh-controls', String(1 - Math.min(1, fade * 2.4)));
-    stepper.inert = topLinks.inert = fade > 0.41;
+    stepper.inert = fade > 0.41;
 
     cards.forEach((card, index) => {
       const d = index - travel;

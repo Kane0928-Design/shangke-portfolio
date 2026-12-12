@@ -64,35 +64,10 @@
   fill: currentColor;
   pointer-events: none;
 }
-.exh-top {
-  position: absolute;
-  z-index: 14;
-  inset: clamp(52px, 8svh, 85px) clamp(22px, 4.2vw, 85px) auto;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  font-family: var(--mono, monospace);
-  font-size: 12px;
-  line-height: 1.35;
-  pointer-events: none;
-}
-.exh-top span {
-  grid-column: 2;
-}
-.exh-top,
 .exh-stepper {
   color: #f5f4ed;
   mix-blend-mode: difference;
   opacity: var(--exh-controls, 1);
-}
-.exh-top a {
-  justify-self: end;
-  pointer-events: auto;
-  padding-block: 8px;
-}
-.exh-top a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .exh-trail {
   position: absolute;
@@ -750,10 +725,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     width: 76.5%;
     bottom: 11.5svh;
   }
-  .exh-top {
-    inset: 60px 5vw auto;
-    font-size: 11px;
-  }
   .exh-stepper {
     bottom: max(15px, env(safe-area-inset-bottom));
   }
@@ -821,8 +792,7 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     padding-top: 3%;
     justify-content: flex-end;
   }
-  .exh-card-note,
-  .exh-top span {
+  .exh-card-note {
     display: none;
   }
   .exh-preview-symbol {
@@ -831,11 +801,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
   }
   .exh-card:is(.pointer-over, :focus-visible) .exh-card-visual {
     flex-basis: clamp(56%, 100% - 74px, 69%);
-  }
-  .exh-top {
-    inset: 48px 4vw auto;
-    display: flex;
-    justify-content: center;
   }
   .exh-stepper {
     bottom: max(1px, env(safe-area-inset-bottom));
@@ -878,12 +843,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     top: 32%;
   }
 }
-@media (max-height: 520px) and (orientation: portrait) {
-  .exh-top {
-    inset: 52px 5vw auto;
-    justify-content: flex-end;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .exh-runway {
     height: auto;
@@ -904,10 +863,6 @@ body:has(.exh-preview[open], .exh-file-dialog[open]) {
     width: min(68.5%, 900px);
     transform: none;
     margin: 25px auto 45px;
-  }
-  .exh-top {
-    inset: 55px 4vw auto;
-    opacity: 1;
   }
   .exh-trail {
     position: static;
