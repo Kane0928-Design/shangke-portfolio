@@ -826,6 +826,12 @@
     transform: none;
   }
 }
+@media (max-width: 720px), (pointer: coarse) {
+  .mini-nav {
+    top: max(22px, var(--nav-center, 24px));
+    transform: translateY(-50%);
+  }
+}
 @media (max-width: 720px) {
   .wordmark {
     width: 94vw;
@@ -834,7 +840,6 @@
   }
   .mini-nav {
     right: 3.2vw;
-    top: 8px;
     gap: 12px;
   }
   .opening-scroll {

@@ -59,6 +59,7 @@
   let brandWidth = 1,
     available = 1,
     full = 1,
+    small = 1,
     coverNameTop = 0,
     coverNameScale = 1,
     coverRowBottom = 0,
@@ -89,6 +90,12 @@
     trackH = track.offsetHeight;
     available = screenW * (screenW < 721 ? 0.94 : 0.969);
     full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
+    small = Math.min(
+      full,
+      (screenW < 721 ? Math.min(132, screenW * 0.32) : Math.min(218, screenW * 0.19)) / brandWidth,
+    );
+    // Both wordmarks settle at the same height. Center the mobile links on that line.
+    nav.style.setProperty('--nav-center', brandTop + titleHeight * small / 2 + 'px');
 
     // Center in the settled cover gap, independent of the scroll and fade animations.
     const titleBottom = brandTop + titleHeight * full;
@@ -146,10 +153,6 @@
       stage.dataset.intro = String(intro);
       // The wide title clears the center just ahead of the rising signature.
       const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0, screenW < 721 ? .165 : .18, p);
-      const small = Math.min(
-        full,
-        (screenW < 721 ? Math.min(132, screenW * 0.32) : Math.min(218, screenW * 0.19)) / brandWidth,
-      );
       const scale = full + (small - full) * shrink;
       header.style.setProperty('--brand-scale', scale);
       header.style.setProperty('--brand-offset', (available - full * brandWidth) * 0.5 * (1 - shrink) + 'px');
