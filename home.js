@@ -24,6 +24,7 @@
   });
   const silver = select('.silver-stage'),
     crossbar = select('.home-crossbar'),
+    sign = select('.opening-sign'),
     caption = select('.screen-foot'),
     nav = select('.mini-nav');
   document.querySelectorAll('.roll').forEach((button) => {
@@ -53,8 +54,12 @@
     leanY = 0,
     wantX = 0,
     wantY = 0;
+  const coverCurtain = 0.74;
   let brandWidth = 1,
-    brandHeight = 1,
+    available = 1,
+    full = 1,
+    coverScale = 1,
+    nameGap = 0,
     brandTop = 0,
     titleHeight = 1,
     signatureWidth = 1,
@@ -71,7 +76,7 @@
   let nearPlane = 0;
   function metrics() {
     brandWidth = Math.max(1, brand.offsetWidth);
-    brandHeight = Math.max(1, brand.offsetHeight);
+    const brandHeight = Math.max(1, brand.offsetHeight);
     brandTop = parseFloat(getComputedStyle(brand).top);
     titleHeight = parseFloat(getComputedStyle(title).height);
     const signatureStyle = getComputedStyle(signature);
@@ -80,6 +85,17 @@
     screenW = document.documentElement.clientWidth;
     screenH = stage.offsetHeight || innerHeight;
     trackH = track.offsetHeight;
+    available = screenW * (screenW < 721 ? 0.94 : 0.969);
+    full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
+    coverScale = clamp(134 * full * brandWidth / 1890, 54, 134) / signatureWidth;
+    nameGap = clamp(screenW * .004, 3, 8);
+
+    // Center in the settled cover gap, independent of the scroll and fade animations.
+    const nameBottom = brandTop + titleHeight * full + nameGap + signatureHeight * coverScale;
+    const signStyle = getComputedStyle(sign);
+    const signTop = screenH * coverCurtain - parseFloat(signStyle.bottom) - parseFloat(signStyle.height);
+    crossbar.style.setProperty('--crossbar-center', (nameBottom + signTop) / 2 + 'px');
+
     const distance = parseFloat(getComputedStyle(surface.parentElement).perspective);
     nearPlane = distance > 0 ? cube.offsetWidth / (2 * distance) : 0;
     lastPaint = -1;
@@ -121,9 +137,6 @@
       lastPaint = y;
       stage.dataset.intro = String(intro);
       const shrink = reduced ? clamp(y / Math.max(1, screenH * 0.25)) : ramp(0.04, 0.34, p);
-      const available = screenW * (screenW < 721 ? 0.94 : 0.969);
-      const full = Math.min(available / brandWidth, screenH * (screenH <= 520 ? 0.348 : 0.405) / brandHeight);
-      stage.style.setProperty('--brand-clearance', full * brandHeight + Math.max(17, screenH * 0.04) + 'px');
       const small = Math.min(
         full,
         (screenW < 721 ? Math.min(132, screenW * 0.32) : Math.min(218, screenW * 0.19)) / brandWidth,
@@ -134,18 +147,17 @@
       const navAlpha = ramp(screenW < 721 ? 0.84 : 0.64, 1, shrink);
       header.style.setProperty('--nav-visible', navAlpha);
       // Keep ShangKe centered below the title until there is room beside it.
-      const coverScale = clamp(134 * full * brandWidth / 1890, 54, 134) / signatureWidth;
       const navScale = small * titleHeight / signatureHeight;
       const nameScale = coverScale + (navScale - coverScale) * ramp(.29, 1, shrink);
       const navGap = (available - signatureWidth * navScale) / 2 - brandWidth * small;
       const coverOverlap = (full * brandWidth + signatureWidth * navScale) / 2;
       const clearance = navGap * shrink - coverOverlap * (1 - shrink);
       const dock = ramp(0, Math.max(1, navGap), clearance);
-      const nameTop = brandTop + (titleHeight * scale + clamp(screenW * .004, 3, 8)) * (1 - dock);
+      const nameTop = brandTop + (titleHeight * scale + nameGap) * (1 - dock);
       signature.style.transform = `translate3d(-50%, ${nameTop}px, 0) scale(${nameScale})`;
       nav.inert = navAlpha < 0.15;
       nav.setAttribute('aria-hidden', String(nav.inert));
-      const curtain = (0.99 - 0.25 * intro) * (1 - ramp(0.001, 0.17, p));
+      const curtain = (coverCurtain + 0.25 * (1 - intro)) * (1 - ramp(0.001, 0.17, p));
       const floor = ramp(0.23, 0.395, p);
       const opacity = 1 - ramp(0.015, 0.112, p);
       // Stop rendering the folds when fully covered, including the 2D fallback.
@@ -205,6 +217,7 @@
     sizes.observe(brand);
     sizes.observe(title);
     sizes.observe(signature);
+    sizes.observe(sign);
   }
   preference.addEventListener('change', () => {
     lastPaint = -1;

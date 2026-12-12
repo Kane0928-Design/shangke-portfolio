@@ -156,7 +156,8 @@
   z-index: 5;
   left: 2vw;
   right: 2vw;
-  top: max(39%, var(--brand-clearance, 0px));
+  top: var(--crossbar-center, 50%);
+  transform: translateY(-50%);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -769,7 +770,6 @@
   .home-crossbar {
     left: 3vw;
     right: 3vw;
-    top: max(32%, var(--brand-clearance, 0px));
   }
   .home-crossbar h1 {
     font-size: 11px;
@@ -860,9 +860,6 @@
 @media (max-height: 520px) and (orientation: landscape) {
   .opening-screen {
     min-height: 240px;
-  }
-  .home-crossbar {
-    top: max(38%, var(--brand-clearance, 0px));
   }
   .screen-foot {
     bottom: 0;
