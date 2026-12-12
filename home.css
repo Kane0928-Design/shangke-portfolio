@@ -52,7 +52,7 @@
 .brand-byline {
   top: 83.2941%;
   left: .10582%;
-  width: 32.06349%;
+  width: 16.031746%; /* Half of the original 606 units on the 1890-unit cover. */
   opacity: var(--byline-alpha, 1);
 }
 .mini-nav {
@@ -184,7 +184,7 @@
   z-index: 5;
   pointer-events: none;
   opacity: calc(.9 * var(--sign-alpha, 1));
-  transform: translate(-50%, calc((var(--sign-alpha, 1) - 1) * 4svh));
+  transform: translate(-50%, calc((var(--sign-alpha, 1) - 1) * 4svh)) scale(.5);
   mix-blend-mode: difference;
 }
 .craft-note {
