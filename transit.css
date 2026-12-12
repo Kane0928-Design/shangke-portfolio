@@ -1,0 +1,28 @@
+.transition-film {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 102;
+  background: #0e0e10;
+  opacity: 0;
+}
+.return-film {
+  background: #ededed;
+}
+.detail-ready .case-panel.continuing-plate {
+  animation: none;
+}
+.arriving-plate {
+  position: fixed;
+  z-index: 20;
+  max-width: none;
+  margin: 0;
+  pointer-events: none;
+  object-fit: contain;
+  transform-origin: top left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .transition-film {
+    display: none !important;
+  }
+}

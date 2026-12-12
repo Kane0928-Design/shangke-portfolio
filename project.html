@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="尚可设计作品集，项目设计过程、图稿和应用。" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <title>项目作品 · 尚可作品集</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="folio.css?v=f23e68d7c1" />
+    <link rel="stylesheet" href="specimen.css?v=1eda66b1a4" />
+    <link rel="stylesheet" href="comparison.css?v=374801dbed" />
+    <link rel="stylesheet" href="viewer.css?v=c918d3b460" />
+    <link rel="stylesheet" href="project.css?v=2bb9bd26fb" />
+    <link rel="stylesheet" href="detail-motion.css?v=09c21cfc5b" />
+    <link rel="stylesheet" href="transit.css?v=719ce1fe70" />
+    <script defer src="data.js?v=993846d512"></script>
+    <script defer src="folio.js?v=038f48f50f"></script>
+    <script defer src="viewer.js?v=7547e0df02"></script>
+    <script defer src="specimen.js?v=1e999c2bf3"></script>
+    <script defer src="comparison.js?v=fd36617129"></script>
+    <script defer src="detail-motion.js?v=34ddf268f2"></script>
+    <script defer src="project.js?v=cf0ab7e276"></script>
+    <script defer src="transit.js?v=bacbca225d"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#chapters">跳至项目正文</a>
+    <main id="case" hidden>
+      <section class="case-show" aria-labelledby="case-title">
+        <header class="show-top">
+          <span id="part-label"></span>
+          <p>
+            ［ <span class="strip-hint-wide">滚动 / 拖动浏览</span
+            ><span class="strip-hint-small">左右滑动</span> ］
+          </p>
+          <button type="button" class="index-trigger">项目索引</button>
+        </header>
+        <div
+          id="case-strip"
+          tabindex="0"
+          role="region"
+          aria-label="项目精选图稿，使用左右方向键浏览"
+        ></div>
+        <div class="show-caption">
+          <div class="show-titles">
+            <h1 id="case-title"></h1>
+            <p id="case-en" lang="en"></p>
+          </div>
+          <p id="show-intro"></p>
+        </div>
+        <footer class="show-foot">
+          <a class="read-case" href="#chapters">浏览设计过程 <span aria-hidden="true">↓</span></a>
+          <a
+            class="show-close"
+            href="index.html#works"
+            data-return-to-works
+            aria-label="关闭项目，返回作品卡片"
+            >×</a
+          >
+          <div class="strip-controls" aria-label="图稿浏览">
+            <button type="button" id="strip-prev" aria-label="上一幅图稿">←</button>
+            <output id="strip-count" aria-label="当前图稿"></output>
+            <button type="button" id="strip-next" aria-label="下一幅图稿">→</button>
+          </div>
+        </footer>
+      </section>
+      <nav id="chapters" class="chapternav" aria-label="项目内导航">
+        <div class="exhibit-width">
+          <a id="local-title" href="#top"></a>
+          <a href="#archive" class="go-archive">全部图稿</a>
+          <button type="button" id="browse-chapters" hidden aria-haspopup="dialog">
+            章节目录 <span aria-hidden="true">＋</span>
+          </button>
+          <label
+            ><span>跳至</span
+            ><select id="jump" aria-label="跳至项目章节"></select
+          ></label>
+        </div>
+      </nav>
+      <div id="selections"></div>
+      <section id="archive" class="case-archive exhibit-width" aria-labelledby="archive-head">
+        <div class="archive-head">
+          <h2 id="archive-head">全部图稿</h2>
+          <span id="archive-count"></span>
+        </div>
+        <details class="design-note">
+          <summary>项目说明</summary>
+          <div id="archive-lead"></div>
+        </details>
+        <div id="chapter-list"></div>
+        <details class="originals">
+          <summary><span>项目原稿</span><small id="board-count"></small></summary>
+          <div id="board-list" class="board-list"></div>
+        </details>
+      </section>
+      <footer class="case-end exhibit-width">
+        <a href="index.html#works" class="return-link" data-return-to-works>← 全部作品</a>
+        <a id="next-project" class="switch-project"
+          ><small>下一个项目</small><span id="next-title"></span><b aria-hidden="true">↗</b></a
+        >
+      </footer>
+    </main>
+    <p id="failure" class="wrap" hidden>
+      项目资料暂未载入。<a href="index.html#works">返回全部作品</a>
+    </p>
+    <noscript><a href="book.html">阅读作品集原册</a></noscript>
+  </body>
+</html>
